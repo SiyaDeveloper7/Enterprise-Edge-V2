@@ -1,0 +1,14 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <app-component-header 
+        (triggerAdd)="newEditEService()" 
+        (triggerSearch)="handleSearch($event)"
+    ></app-component-header>
+    <app-shared-table 
+        [data]="eServices" 
+        [showView]="true"
+        (triggerView)="handleView($event)"
+        (triggerEdit)="newEditEService($event)" 
+        (triggerDelete)="handleDelete($event)"
+        [displayedColumns]="displayedColumns" 
+    ></app-shared-table>
+</div>

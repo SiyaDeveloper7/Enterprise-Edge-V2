@@ -1,0 +1,141 @@
+<div class="flex-auto -mt-0 p-6 sm:p-10 bg-card">
+  <form [formGroup]="personalDetailsForm">
+    <!-- First Name & Last Name -->
+    <div class="side-by-side">
+      <mat-form-field class="flex-auto mr-2">
+        <mat-label>First Name</mat-label>
+        <input matInput formControlName="firstName"
+               [ngClass]="{ 'is-invalid': form.firstName.touched && form.firstName.errors }" />
+        <mat-error *ngIf="form.firstName.touched && form.firstName.errors?.required">
+          First Name is Required.
+        </mat-error>
+        <mat-error *ngIf="form.firstName.touched && form.firstName.errors?.pattern">
+          No numeric and special characters allowed.
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="flex-auto gt-md:pl-3">
+        <mat-label>Last Name</mat-label>
+        <input matInput formControlName="lastName"
+               [ngClass]="{ 'is-invalid': form.lastName.touched && form.lastName.errors }" />
+        <mat-error *ngIf="form.lastName.touched && form.lastName.errors?.required">
+          Last Name is Required.
+        </mat-error>
+        <mat-error *ngIf="form.lastName.touched && form.lastName.errors?.pattern">
+          No numeric and special characters allowed.
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <!-- ID Number & Date of Birth -->
+    <div class="grid grid-cols-2 gap-4 w-full">
+      <mat-form-field class="w-full">
+        <mat-label>SA ID Number</mat-label>
+        <input matInput formControlName="idNumber" placeholder="E.g. 7805125824085"
+               [pattern]="IdPattern"
+               [ngClass]="{ 'is-invalid': form.idNumber.touched && form.idNumber.errors }" />
+        <mat-error *ngIf="form.idNumber.touched && form.idNumber.errors?.required">
+          ID Number is Required.
+        </mat-error>
+        <mat-error *ngIf="form.idNumber.touched && form.idNumber.errors?.pattern">
+          Please enter a valid ID number.
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="w-full">
+        <mat-label>Date Of Birth</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="dateOfBirth" [readonly]="true" [disabled]="true"/>
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <!-- Title & Sex -->
+    <div class="side-by-side">
+      <mat-form-field class="flex-auto mr-2">
+        <mat-label>Title</mat-label>
+        <mat-select formControlName="title">
+          <mat-option value="" disabled selected>Please Select</mat-option>
+          <mat-option *ngFor="let option of titleOptions" [value]="option">{{ option }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="flex-auto gt-md:pl-3">
+        <mat-label>Sex</mat-label>
+        <input matInput formControlName="gender" [readonly]="true"/>
+        <mat-error *ngIf="form.gender.touched && form.gender.errors?.required">
+          Sex is Required.
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <!-- Race & Nationality -->
+    <div class="side-by-side">
+      <mat-form-field class="flex-auto mr-2">
+        <mat-label>Race</mat-label>
+        <mat-select formControlName="race">
+          <mat-option *ngFor="let option of races" [value]="option">{{ option }}</mat-option>
+        </mat-select>
+        <mat-error *ngIf="form.race.touched && form.race.errors?.required">
+          Race is Required.
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="flex-auto gt-md:pl-3">
+        <mat-label>Nationality</mat-label>
+        <input matInput formControlName="nationality" [readonly]="true"/>
+        <mat-error *ngIf="form.nationality.touched && form.nationality.errors?.required">
+          Nationality is Required.
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <!-- Language & Disability -->
+    <div class="side-by-side">
+      <mat-form-field class="flex-auto mr-2">
+        <mat-label>Language</mat-label>
+        <mat-select formControlName="language">
+          <mat-option *ngFor="let option of languages" [value]="option">{{ option }}</mat-option>
+        </mat-select>
+        <mat-error *ngIf="form.language.touched && form.language.errors?.required">
+          Language is Required.
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="flex-auto gt-md:pl-3">
+        <mat-label>Disability</mat-label>
+        <mat-select formControlName="disability">
+          <mat-option *ngFor="let option of disabilityOptions" [value]="option">{{ option }}</mat-option>
+        </mat-select>
+        <mat-error *ngIf="form.disability.touched && form.disability.errors?.required">
+          Disability is Required.
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <!-- Photo & Proof of Payment -->
+    <div class="side-by-side mt-4">
+      <div class="flex-auto mr-2">
+        <mat-label>Photo</mat-label>
+        <input id="photo" type="file" accept="image/*" (change)="onPhotoSelected($event)"
+               class="block w-full text-sm text-gray-700 file:mr-4 file:py-2 file:px-4
+                      file:rounded file:border-0 file:text-sm file:font-semibold
+                      file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" />
+        <mat-error *ngIf="form.photoBase64.touched && form.photoBase64.errors?.required">
+          Photo is required.
+        </mat-error>
+      </div>
+
+      <div class="flex-auto mr-2">
+        <mat-label>Proof of Payment (PDF)</mat-label>
+        <input id="proofUpload" type="file" accept="application/pdf,image/*" (change)="onProofSelected($event)"
+               class="block w-full text-sm text-gray-700 file:mr-4 file:py-2 file:px-4
+                      file:rounded file:border-0 file:text-sm file:font-semibold
+                      file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" />
+        <mat-error *ngIf="form.proofOfPaymentUrl.touched && form.proofOfPaymentUrl.errors?.required">
+          Proof of Payment is required.
+        </mat-error>
+      </div>
+    </div>
+  </form>
+</div>

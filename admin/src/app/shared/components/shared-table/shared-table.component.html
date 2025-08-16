@@ -1,0 +1,51 @@
+<div class="mt-4 bg-card rounded-lg p-1">
+    <table mat-table [dataSource]="dataSource" class="w-full">
+
+        <ng-container *ngFor="let column of displayedColumns" [matColumnDef]="column">
+            <th mat-header-cell *matHeaderCellDef  class="pl-6">{{ renderColumnName(column) | wordify}}</th>
+            <td mat-cell *matCellDef="let data" class="text-slate-500 pl-6">
+                <div *ngIf="column !== 'actions'">
+                    {{ renderValue(data, column) }}
+                </div>
+                <div *ngIf="column === 'actions'">
+                    <!-- Actions Column -->
+                    <button type="button" mat-icon-button [matMenuTriggerFor]="menu">
+                        <mat-icon>more_vert</mat-icon>
+                    </button>
+                    <mat-menu #menu="matMenu" xPosition="before">
+                        <ng-content></ng-content>
+                        <button type="button" *ngIf="extraActionOptions" mat-menu-item (click)="extraAction(data)">
+                            <mat-icon color="primary">{{ extraActionOptions.icon }}</mat-icon> {{ extraActionOptions.label }}
+                        </button>
+                        <button type="button" *ngIf="showView" mat-menu-item (click)="view(data)">
+                            <mat-icon color="primary">visibility</mat-icon> View
+                        </button>
+                        <button type="button" *ngIf="showEdit" mat-menu-item (click)="edit(data)">
+                            <mat-icon color="primary">edit</mat-icon> Edit
+                        </button>
+                        <button type="button" *ngIf="showDelete" mat-menu-item (click)="delete(data)">
+                            <mat-icon color="primary">delete</mat-icon> Delete
+                        </button>
+                    </mat-menu>
+                </div>
+            </td>
+        </ng-container>
+
+
+        <!--Paginator-->
+        <ng-container matColumnDef="paginator">
+            <td mat-footer-cell *matFooterCellDef colspan="12">
+                <app-table-paginator [total]="totalCount" [pageSize]="pageSize" [pageIndex]="pageIndex"
+                    (changed)="paginate($event)"></app-table-paginator>
+            </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        <tr mat-footer-row *matFooterRowDef="['paginator']"></tr>
+
+        <!-- Row shown when there is no matching data. -->
+        <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell" colspan="12">No data found</td>
+        </tr>
+    </table>

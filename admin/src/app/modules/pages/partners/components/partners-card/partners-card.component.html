@@ -1,0 +1,45 @@
+<fuse-card class="flex flex-col max-w-80 w-full p-0 overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 rounded-xl relative bg-white dark:bg-gray-800">
+
+  <!-- Three dot menu (top-right corner) -->
+  <div class="absolute top-3 right-3 z-10">
+    <button mat-icon-button [matMenuTriggerFor]="menu" class="bg-white/90 dark:bg-gray-700/90 backdrop-blur-sm rounded-full hover:bg-white dark:hover:bg-gray-600 transition-colors duration-200">
+      <mat-icon class="text-gray-600 dark:text-gray-300">more_vert</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu" class="rounded-lg">
+      <button mat-menu-item (click)="onEdit()" class="hover:bg-gray-50 dark:hover:bg-gray-700">
+        <mat-icon class="text-primary">edit</mat-icon>
+        <span class="text-gray-700 dark:text-gray-200">Edit</span>
+      </button>
+      <button mat-menu-item (click)="onDelete()" class="hover:bg-gray-50 dark:hover:bg-gray-700">
+        <mat-icon class="text-red-500">delete</mat-icon>
+        <span class="text-gray-700 dark:text-gray-200">Delete</span>
+      </button>
+    </mat-menu>
+  </div>
+
+  <!-- image at the top -->
+  <div class="w-full h-48 overflow-hidden relative group">
+    <img *ngIf="partner?.imageUrl" 
+         [src]="partner.imageUrl" 
+         alt="{{ partner.name }}"
+         class="w-full h-full object-cover transform group-hover:scale-110 transition-all duration-500 ease-out"
+         loading="lazy"
+         decoding="async"
+         fetchpriority="high" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+  </div> 
+
+  <!-- Card content -->
+  <div class="flex flex-col p-2 items-center text-center">
+    <div class="text-xl font-bold leading-tight truncate w-full text-gray-800 dark:text-white">
+      {{ partner?.name }}
+    </div>
+   <div class="text-xs text-gray-600 dark:text-gray-400 w-full overflow-hidden mt-2 text-ellipsis line-clamp-2 leading-relaxed"
+         [matTooltip]="partner?.description"
+         matTooltipPosition="below"
+         matTooltipClass="max-w-xs">
+      {{ partner?.description }}
+    </div>
+  </div>
+
+</fuse-card> 

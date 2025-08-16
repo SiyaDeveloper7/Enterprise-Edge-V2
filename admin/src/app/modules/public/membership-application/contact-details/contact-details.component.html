@@ -1,0 +1,109 @@
+<div class="bg-slate-100 my-5 w-full p-2 rounded-sm">
+    <h1>Contact Details</h1>
+</div>
+<div [formGroup]="contactDetailsForm" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+    <mat-form-field class="w-full">
+        <mat-label>EmailAddress</mat-label>
+        <input matInput formControlName="emailAddress" placeholder="E.G. odwa@developmenthub.co.za"
+            [ngClass]="{ 'is-invalid': form?.emailAddress?.touched && form?.emailAddress?.errors }" />
+        <div *ngIf="form?.emailAddress?.touched && form?.emailAddress?.errors" class="text-red-500 text-sm">
+            <span *ngIf="form.emailAddress.errors.required">Email Address is Required.</span>
+        </div>
+    </mat-form-field>
+
+    <mat-form-field class="w-full">
+        <mat-label> MobileNumber</mat-label>
+        <input matInput formControlName="mobileNumber" placeholder="E.G. 0781975987"
+            [ngClass]="{ 'is-invalid': form?.mobileNumber?.touched && form?.mobileNumber?.errors }" />
+        <div *ngIf="form?.mobileNumber?.touched && form?.mobileNumber?.errors" class="text-red-500 text-sm">
+            <span *ngIf="form.mobileNumber.errors.required"> Mobile Number is Required.</span>
+        </div>
+    </mat-form-field>
+
+</div>
+
+<div class="bg-slate-100 my-5 w-full p-2 rounded-sm">
+    <h1>Geographical Contact Details</h1>
+</div>
+<div [formGroup]="contactDetailsForm" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+    <mat-form-field class="flex-auto gt-md:pl-3">
+        <mat-label>Province</mat-label>
+        <mat-select formControlName="province">
+            <mat-option *ngFor="let province of provinces" [value]="province.name">
+                {{ province.name }}
+            </mat-option>
+        </mat-select>
+        <div *ngIf="form?.province?.touched && form?.province?.errors" class="text-red-500 text-sm">
+            <span *ngIf="form.province.errors.required">Province is Required.</span>
+        </div>
+    </mat-form-field>
+
+    <mat-form-field class="w-full">
+        <mat-label>Sub-region</mat-label>
+        <mat-select formControlName="subregion">
+            <mat-option *ngFor="let subregion of subregions" [value]="subregion.name">
+                {{ subregion.name }}
+            </mat-option>
+        </mat-select>
+        <div *ngIf="form?.subregion?.touched && form?.subregion?.errors" class="text-red-500 text-sm">
+          <span *ngIf="form.subregion.errors.required">Sub-region is Required.</span>
+        </div>
+    </mat-form-field>
+
+    <mat-form-field class="w-full">
+        <mat-label>Region</mat-label>
+        <mat-select formControlName="region">
+            <mat-option *ngFor="let region of regions" [value]="region.name">
+                {{ region.name }}
+            </mat-option>
+        </mat-select>
+        <div *ngIf="form?.region?.touched && form?.region?.errors" class="text-red-500 text-sm">
+            <span *ngIf="form.region.errors.required">Region is Required.</span>
+        </div>
+    </mat-form-field>
+
+    <mat-form-field class="w-full">
+        <mat-label>Ward</mat-label>
+        <mat-select formControlName="wardNumber">
+            <mat-option *ngFor="let ward of wards" [value]="ward.name">
+                {{ ward.name }}
+            </mat-option>
+        </mat-select>
+        <div *ngIf="form?.wardNumber?.touched && form?.wardNumber?.errors" class="text-red-500 text-sm">
+            <span *ngIf="form.wardNumber.errors.required">Ward is Required.</span>
+        </div>
+    </mat-form-field>
+
+    <mat-form-field class="w-full">
+        <mat-label>Voting Station</mat-label>
+        <mat-select formControlName="votingStation">
+            <mat-option *ngFor="let votingDistrict of votingDistricts" [value]="votingDistrict.name">
+                {{ votingDistrict.name }}
+            </mat-option>
+        </mat-select>
+        <div *ngIf="form?.votingStation?.touched && form?.votingStation?.errors" class="text-red-500 text-sm">
+            <span *ngIf="form.votingStation.errors.required">Voting Station is Required.</span>
+        </div>
+    </mat-form-field>
+
+    <mat-form-field class="w-full">
+        <mat-label>Postal Code</mat-label>
+        <input matInput formControlName="postalCode" placeholder="E.G. 2919"
+            [ngClass]="{ 'is-invalid': form.postalCode.touched && form.postalCode.errors }" />
+        <div *ngIf="form?.postalCode?.touched && form?.postalCode?.errors" class="text-red-500 text-sm">
+            <span *ngIf="form.postalCode.errors.required">Postal Code is Required.</span>
+        </div>
+    </mat-form-field>
+
+    <div class="col-span-2">
+        <mat-form-field class="w-full">
+            <mat-label>Residential Address</mat-label>
+            <textarea matInput formControlName="residentialAddress" rows="4"
+                [ngClass]="{ 'is-invalid': form?.residentialAddress?.touched && form?.residentialAddress?.errors }">
+        </textarea>
+            <div *ngIf="form?.residentialAddress?.touched && form?.residentialAddress?.errors" class="text-red-500 text-sm">
+                <span *ngIf="form.residentialAddress.errors.required">Residential Address is Required.</span>
+            </div>
+        </mat-form-field>
+    </div>
+</div>

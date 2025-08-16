@@ -1,0 +1,5 @@
+export enum NotificationType {
+    NEEDS_ANALYSIS_COMPLETE = 1,
+    IMPORT_EMPLOYEES_COMPLETE = 2,
+    COLLECTION_GENERATED = 3,
+}

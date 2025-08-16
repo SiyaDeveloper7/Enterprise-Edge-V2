@@ -1,0 +1,130 @@
+<div class="bg-slate-100 my-5 w-full p-2 rounded-sm">
+    Personal Information
+  </div>
+  
+  <div [formGroup]="personalDetailsForm">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- First Name -->
+      <mat-form-field class="w-full">
+        <mat-label>First Name</mat-label>
+        <input matInput [pattern]="namePattern" formControlName="firstName" placeholder="E.g. John"
+            [ngClass]="{ 'is-invalid': form.firstName.touched && form.firstName.errors }" />
+        <div *ngIf="form.firstName.touched && form.firstName.errors" class="text-red-500 text-sm">
+            <span *ngIf="form.firstName.errors.required">First Name is Required.</span>
+            <span *ngIf="form.firstName.errors?.pattern">No numeric and special characters allowed</span>
+            <span *ngIf="form.firstName.errors?.invalid">Invalid</span>
+        </div>
+    </mat-form-field>
+  
+      <!-- Last Name -->
+      <mat-form-field class="w-full">
+        <mat-label>Last Name</mat-label>
+        <input
+          matInput
+          formControlName="lastName"
+          [pattern]="namePattern"
+          placeholder="E.g. Doe"
+          [ngClass]="{ 'is-invalid': form.lastName.touched && form.lastName.errors }"
+        />
+        <div *ngIf="form.lastName.touched && form.lastName.errors" class="text-red-500 text-sm">
+          <span *ngIf="form.lastName.errors.required">Last Name is Required.</span>
+          <span *ngIf="form.lastName.errors.pattern">No numeric or special characters allowed.</span>
+        </div>
+      </mat-form-field>
+  
+      <!-- SA ID Number -->
+      <mat-form-field class="w-full">
+        <mat-label>SA ID Number</mat-label>
+        <input
+          matInput
+          formControlName="idNumber"
+          [pattern]="IdPattern"
+          placeholder="E.g. 7805125824085"
+          [ngClass]="{ 'is-invalid': form.idNumber.touched && form.idNumber.errors }"
+        />
+        <div *ngIf="form.idNumber.touched && form.idNumber.errors" class="text-red-500 text-sm">
+          <span *ngIf="form.idNumber.errors.required">ID Number is Required.</span>
+          <span *ngIf="form.idNumber.errors.pattern">Please enter a valid ID number.</span>
+        </div>
+      </mat-form-field>
+  
+      <!-- Date of Birth (auto-filled) -->
+      <mat-form-field class="w-full">
+        <mat-label>Date Of Birth</mat-label>
+        <input matInput formControlName="dateOfBirth" placeholder="YYYY-MM-DD" readonly />
+      </mat-form-field>
+  
+      <!-- Gender (auto-filled) -->
+      <mat-form-field class="w-full">
+        <mat-label>Sex (Biological)</mat-label>
+        <input matInput formControlName="gender" placeholder="Auto-filled" readonly />
+      </mat-form-field>
+  
+      <!-- Nationality (auto-filled) -->
+      <mat-form-field class="w-full">
+        <mat-label>Nationality</mat-label>
+        <input matInput formControlName="nationality" placeholder="Auto-filled" readonly />
+      </mat-form-field>
+  
+      <!-- Title -->
+      <mat-form-field class="w-full">
+        <mat-label>Title</mat-label>
+        <mat-select formControlName="title">
+          <mat-option value="" disabled>Please Select</mat-option>
+          <mat-option *ngFor="let option of titleOptions" [value]="option">{{ option }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+  
+      <!-- Race -->
+      <mat-form-field class="w-full">
+        <mat-label>Race</mat-label>
+        <mat-select formControlName="race">
+          <mat-option value="" disabled>Please Select</mat-option>
+          <mat-option *ngFor="let option of raceOptions" [value]="option">{{ option }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+  
+      <!-- Language -->
+      <mat-form-field class="w-full">
+        <mat-label>Language</mat-label>
+        <mat-select formControlName="language">
+          <mat-option value="" disabled>Please Select</mat-option>
+          <mat-option *ngFor="let option of languageOptions" [value]="option">{{ option }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+  
+      <!-- Disability -->
+      <mat-form-field class="w-full">
+        <mat-label>Disability</mat-label>
+        <mat-select formControlName="disability">
+          <mat-option value="" disabled>Please Select</mat-option>
+          <mat-option value="Yes">Yes</mat-option>
+          <mat-option value="No">No</mat-option>
+        </mat-select>
+      </mat-form-field>
+  
+      <!-- Photo Upload -->
+      <div class="flex flex-col">
+        <label for="photo" class="block mb-1 font-medium text-sm text-gray-700">Photo</label>
+        <input
+          id="photo"
+          type="file"
+          accept="image/*"
+          (change)="onPhotoSelected($event)"
+          [ngClass]="{
+            'border border-red-500': personalDetailsForm.get('photoBase64')?.touched && personalDetailsForm.get('photoBase64')?.invalid
+          }"
+          class="block w-full text-sm text-gray-700 file:mr-4 file:py-2 file:px-4
+                 file:rounded file:border-0 file:text-sm file:font-semibold
+                 file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+        />
+        <div
+          *ngIf="personalDetailsForm.get('photoBase64')?.touched && personalDetailsForm.get('photoBase64')?.errors"
+          class="text-red-500 text-sm mt-1"
+        >
+          <span *ngIf="personalDetailsForm.get('photoBase64')?.errors?.required">Photo is required.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  

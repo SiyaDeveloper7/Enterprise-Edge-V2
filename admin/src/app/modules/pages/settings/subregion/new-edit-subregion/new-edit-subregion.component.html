@@ -1,0 +1,46 @@
+<div class="flex flex-col">
+    <div class="flex justify-between">
+      <h1 class="text-2xl">{{ data.prefix }} Subregion</h1>
+      <button mat-icon-button (click)="handleClose()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+  
+  <div mat-dialog-content class="mt-2">
+    <form [formGroup]="subregionForm" (ngSubmit)="onSubmit()">
+      <div class="flex flex-col">
+        <mat-form-field class="w-full">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" />
+          <mat-error *ngIf="subregionForm.get('name')?.hasError('required')">
+            Name is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+  
+      <div class="flex flex-col mt-4">
+        <mat-form-field class="w-full">
+          <mat-label>Region</mat-label>
+          <mat-select formControlName="regionId">
+            <mat-option *ngFor="let region of regions" [value]="region.id">
+              {{ region.name }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="subregionForm.get('regionId')?.hasError('required')">
+            Region is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+  
+      <div class="flex justify-center sm:justify-end mt-4">
+        <button mat-button color="primary" type="button" class="mr-2" (click)="handleClose()">
+          Cancel
+        </button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="subregionForm.invalid">
+          Save
+        </button>
+      </div>
+    </form>
+  </div>
+  

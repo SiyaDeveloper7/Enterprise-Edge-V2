@@ -1,0 +1,52 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+      <div class="flex justify-between">
+        <h1 class="text-2xl">{{ data.prefix }} Ward</h1>
+        <button mat-icon-button (click)="handleClose()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+  
+      <div mat-dialog-content class="mt-2">
+        <form [formGroup]="WardForm" (ngSubmit)="onSubmit()">
+          <!-- Name Field -->
+          <div class="flex flex-col">
+            <mat-form-field class="w-full">
+              <mat-label>Ward Name</mat-label>
+              <input matInput formControlName="name" />
+              <mat-error *ngIf="WardForm.get('name')?.hasError('required')">
+                Ward name is required.
+              </mat-error>
+            </mat-form-field>
+          </div>
+  
+          <!-- Subregion Field -->
+          <div class="flex flex-col mt-4">
+            <mat-form-field class="w-full">
+              <mat-label>Subregion</mat-label>
+              <mat-select formControlName="subregionId">
+                <mat-option *ngFor="let subregion of subregions" [value]="subregion.id">
+                  {{ subregion.name }}
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="WardForm.get('subregionId')?.hasError('required')">
+                Subregion is required.
+              </mat-error>
+            </mat-form-field>
+          </div>
+  
+          <!-- Action Buttons -->
+          <div class="flex justify-center sm:justify-end mt-4">
+            <button mat-button color="primary" type="button" class="mr-2" (click)="handleClose()">
+              Cancel
+            </button>
+            <button mat-raised-button color="primary" type="submit" [disabled]="WardForm.invalid">
+              Save
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  

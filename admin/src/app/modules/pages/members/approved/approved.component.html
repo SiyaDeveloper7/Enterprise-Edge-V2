@@ -1,0 +1,128 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <!-- Main -->
+    <div class="flex-auto p-6 sm:p-10">
+        <div class="flex justify-between">
+            <mat-form-field class="flex-auto mr-1">
+                <input matInput placeholder="Search" />
+                <mat-icon class="icon-size-5" matSuffix>search</mat-icon>
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" [matMenuTriggerFor]="menu1" >
+                <mat-icon>add</mat-icon>
+            </button>
+            <mat-menu #menu1="matMenu">
+                <button mat-menu-item  (click)="newEditMember()">
+                    <mat-icon color="primary" >person_add_alt</mat-icon> Add
+                </button>
+                <button mat-menu-item (click)="inviteMember()">
+                    <mat-icon color="primary">link</mat-icon> Invite
+                </button>
+                <button mat-menu-item >
+                    <mat-icon color="primary" >download</mat-icon> Upload Spreadsheet
+                </button>
+            </mat-menu>
+        </div>
+
+        <div class="flex flex-col bg-card rounded-lg">
+            <table mat-table [dataSource]="membersDatasource" class="w-full">
+                  <ng-container matColumnDef="photo">
+                    <th mat-header-cell *matHeaderCellDef>Photo</th>
+                    <td mat-cell *matCellDef="let member" class="text-slate-500">
+                      <img
+                        [src]="member.photoUrl || 'assets/images/avatars/user.png'"
+                        alt="Photo"
+                        class="w-8 h-8 rounded-full object-cover"
+                      />
+                    </td>
+                  </ng-container>
+
+                <ng-container matColumnDef="firstName">
+                    <th mat-header-cell *matHeaderCellDef>First Name</th>
+                    <td mat-cell *matCellDef="let member" class="text-slate-500">
+                        {{ member.firstName }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="lastName">
+                    <th mat-header-cell *matHeaderCellDef>Last Name</th>
+                    <td mat-cell *matCellDef="let member" class="text-slate-500">
+                        {{ member.lastName }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="province">
+                    <th mat-header-cell *matHeaderCellDef>Province</th>
+                    <td mat-cell *matCellDef="let member" class="text-slate-500">
+                        {{ member.province }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="region">
+                    <th mat-header-cell *matHeaderCellDef>Region</th>
+                    <td mat-cell *matCellDef="let member" class="text-slate-500">
+                        {{ member.region }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="wardNumber">
+                    <th mat-header-cell *matHeaderCellDef>Ward</th>
+                    <td mat-cell *matCellDef="let member" class="text-slate-500">
+                        {{ member.wardNumber }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="created_at">
+                    <th mat-header-cell *matHeaderCellDef>Date</th>
+                    <td mat-cell *matCellDef="let member" class="text-slate-500">
+                        {{ member.created_at | date }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef>Actions</th>
+                    <td mat-cell *matCellDef="let member">
+                        <button mat-icon-button [matMenuTriggerFor]="menu">
+                            <mat-icon>more_vert</mat-icon>
+                        </button>
+                        <mat-menu #menu="matMenu">
+                            <button mat-menu-item (click)="issueVirtualCard(member.id)">
+                                <mat-icon color="primary" >share</mat-icon> Issue Virtual Card
+                            </button>
+                            <button mat-menu-item >
+                                <mat-icon color="primary" >edit</mat-icon> Edit
+                            </button>
+                            <button mat-menu-item>
+                                <mat-icon color="warn">delete</mat-icon> Delete
+                            </button>
+                        </mat-menu>
+                    </td>
+                </ng-container>
+
+                <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell" colspan="12">No data matching filter</td>
+                </tr>
+
+                <!--Paginator-->
+                <ng-container matColumnDef="paginator">
+                    <td mat-footer-cell *matFooterCellDef colspan="12">
+                        <app-table-paginator
+                            [total]="totalCount"
+                            [pageSize]="pageSize"
+                            [pageIndex]="pageIndex"
+                            (changed)="setPageIndex($event)"
+                        ></app-table-paginator>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns" class="hover-row"></tr>
+                <tr mat-footer-row *matFooterRowDef="['paginator']"></tr>
+                <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell" colspan="4">
+                        No data matching the filter
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>

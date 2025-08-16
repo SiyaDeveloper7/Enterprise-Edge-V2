@@ -1,0 +1,8 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+cd angular
+npm run format && git add -A .
+npm test
+cd .. && cd api
+npm run format && git add -A .
+cd .. && cd mobile-new/src/api && cat base.ts > baseApi.ts

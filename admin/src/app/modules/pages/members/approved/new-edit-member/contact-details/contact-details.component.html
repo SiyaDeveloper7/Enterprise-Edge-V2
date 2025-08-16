@@ -1,0 +1,110 @@
+<div class="flex-auto -mt-0 p-6 sm:p-10 bg-card">
+  <form [formGroup]="contactDetailsForm">
+    <div class="side-by-side">
+      <mat-form-field class="flex-auto mr-2">
+        <mat-label>Email Address</mat-label>
+        <input matInput formControlName="emailAddress"
+          [ngClass]="{ 'is-invalid': form.emailAddress.touched && form.emailAddress.errors }" />
+        <mat-error *ngIf="form.emailAddress.touched && form.emailAddress.errors?.required">
+          Email Address is Required.
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="flex-auto gt-md:pl-3">
+        <mat-label>Mobile Number</mat-label>
+        <input matInput formControlName="mobileNumber"
+          [ngClass]="{ 'is-invalid': form.mobileNumber.touched && form.mobileNumber.errors }" />
+        <mat-error *ngIf="form.mobileNumber.touched && form.mobileNumber.errors?.required">
+          Mobile Number is Required.
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="side-by-side">
+      <mat-form-field class="flex-auto mr-2">
+        <mat-label>Province</mat-label>
+        <mat-select formControlName="province">
+          <mat-option *ngFor="let province of provinces" [value]="province.name">
+            {{ province.name }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="form.province.touched && form.province.errors?.required">
+          Province is Required.
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field class="flex-auto gt-md:pl-3">
+        <mat-label>Region</mat-label>
+        <mat-select formControlName="region">
+          <mat-option *ngFor="let region of regions" [value]="region.name">
+            {{ region.name }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="form.region.touched && form.region.errors?.required">
+          Region is Required.
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="side-by-side">
+      <mat-form-field class="flex-auto mr-2">
+        <mat-label>Sub-Region</mat-label>
+        <mat-select formControlName="subregion">
+          <mat-option *ngFor="let subregion of subregions" [value]="subregion.name">
+            {{ subregion.name }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="form.subregion.touched && form.subregion.errors?.required">
+          Sub-Region is Required.
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field class="flex-auto gt-md:pl-3">
+        <mat-label>Ward</mat-label>
+       <mat-select formControlName="wardNumber">
+          <mat-option *ngFor="let ward of wards" [value]="ward.name">
+            {{ ward.name }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="form.wardNumber.touched && form.wardNumber.errors?.required">
+          Ward is Required.
+        </mat-error>
+      </mat-form-field>
+    </div>
+    
+    <div class="side-by-side">
+      <mat-form-field class="flex-auto mr-2">
+        <mat-label>Voting District</mat-label>
+        <mat-select formControlName="votingStation">
+          <mat-option *ngFor="let votingDistrict of votingDistricts" [value]="votingDistrict.name">
+            {{ votingDistrict.name }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="form.votingStation.touched && form.votingStation.errors?.required">
+          Voting Station is Required.
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field class="flex-auto gt-md:pl-3">
+        <mat-label>Postal Code</mat-label>
+        <input matInput formControlName="postalCode"
+          [ngClass]="{ 'is-invalid': form.postalCode.touched && form.postalCode.errors }" />
+        <mat-error *ngIf="form.postalCode.touched && form.postalCode.errors?.required">
+          Postal Code is Required.
+        </mat-error>
+      </mat-form-field>
+    </div>
+<!-- 
+    <div class="flex flex-col gt-md:flex-row">
+    </div> -->
+    
+    <div class="flex flex-col gt-md:flex-row">
+      <mat-form-field class="flex-auto gt-md:pl-3">
+        <mat-label>Residential Address</mat-label>
+        <textarea matInput formControlName="residentialAddress" rows="4"
+          [ngClass]="{ 'is-invalid': form.residentialAddress.touched && form.residentialAddress.errors }">
+          </textarea>
+        <mat-error *ngIf="form.residentialAddress.touched && form.residentialAddress.errors?.required">
+          Residential Address is Required.
+        </mat-error>
+      </mat-form-field>
+    </div>
+  </form>
+</div>

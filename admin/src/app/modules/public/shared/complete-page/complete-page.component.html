@@ -1,0 +1,21 @@
+<div class="flex justify-center items-center h-screen w-screen bg-[#008000]">
+    <div class="w-full sm:w-auto py-8 px-4 sm:p-12 sm:rounded-2xl shadow bg-white">
+        <div class="w-full max-w-80 sm:w-80 mx-auto sm:mx-0">
+
+            <!-- Title -->
+            <div class="mt-0 text-4xl font-extrabold tracking-tight leading-tight">Success!<mat-icon class="icon-size-15 text-primary" [svgIcon]="'mat_solid:mood'"></mat-icon></div>
+            <div class="mt-2 mb-2 ">
+                Your application will be reviewed as soon as possible. Click the button bellow when you are done.
+            </div>
+                <!-- Redirect button-->
+                <button
+                    class="fuse-mat-button-large w-full mt-3 bg-[#FFC132] text-white"
+                    mat-flat-button
+                    type="button"
+                    (click)=" navigate()"
+                    >
+                    <span >Ok</span>
+                </button>
+        </div>
+    </div>
+</div>

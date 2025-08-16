@@ -1,0 +1,24 @@
+<div class="sm:col-span-2 md:col-span-4 flex flex-col flex-auto p-15 bg-card shadow rounded-2xl overflow-hidden">
+    <div class="text-lg font-medium tracking-tight leading-6 truncate text-center mb-4">
+        Members per Province
+    </div>
+    <div class="flex flex-col w-full flex-auto">
+        <div *ngIf="graphSummary.series.length === 0" class="text-center text-red-500">
+            Not enough data to generate the graph.
+        </div>
+        <div *ngIf="graphSummary?.series?.length > 0" class="flex w-full flex-col flex-auto mb-8 mr-8">
+            <apx-chart
+                class="flex-auto w-full h-80"
+                [series]="graphSummary?.series"
+                [chart]="graphSummary?.chart"
+                [xaxis]="graphSummary?.xaxis"
+                [yaxis]="graphSummary?.yaxis"
+                [title]="graphSummary?.title"
+                [tooltip]="graphSummary?.tooltip"
+                [plotOptions]="graphSummary?.plotOptions"
+                [dataLabels]="graphSummary?.dataLabels"
+                [fill]="graphSummary?.fill"
+            ></apx-chart>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,73 @@
+<div mat-dialog-content>
+    <div class="flex justify-between">
+        <h1 class="text-2xl">New Category</h1>
+        <button mat-icon-button (click)="warnClose()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+
+    <div class="px-10 flex flex-col">
+        <form [formGroup]="categoryForm">
+            <div class="flex flex-col gt-md:flex-row">
+                <mat-form-field class="flex-auto gt-md:pr-3">
+                    <mat-label>Category Name</mat-label>
+                    <input matInput formControlName="name" />
+                </mat-form-field>
+            </div>
+
+            <div formArrayName="subs">
+                <div
+                    *ngFor="let sub of subs.controls; let i = index"
+                    [formGroupName]="i"
+                    class="ml-10 mt-6 border p-4 rounded shadow-sm"
+                >
+                    <div class="flex flex-col gt-md:flex-row">
+                        <mat-form-field class="flex-auto gt-md:pr-3">
+                            <mat-label>Sub-Category Name</mat-label>
+                            <input matInput formControlName="name" />
+                        </mat-form-field>
+                        <mat-form-field class="flex-auto gt-md:pr-3">
+                            <mat-label>URL</mat-label>
+                            <input matInput formControlName="url" />
+                        </mat-form-field>
+                        <mat-form-field class="flex-auto gt-md:pr-3">
+                            <mat-label>Requires Application</mat-label>
+                            <mat-select formControlName="canApply">
+                                <mat-option [value]="true">Yes</mat-option>
+                                <mat-option [value]="false">No</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <mat-form-field class="flex-auto gt-md:pr-3">
+                            <mat-label>Price</mat-label>
+                            <input matInput type="number" formControlName="price" />
+                        </mat-form-field>
+                        <button
+                            mat-icon-button
+                            color="warn"
+                            (click)="removeSubcategory(i)"
+                            *ngIf="subs.length > 1"
+                            style="align-self: flex-end"
+                        >
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end mt-4">
+                <button type="button" mat-mini-fab color="primary" (click)="addSubcategory()">
+                    <mat-icon>add</mat-icon>
+                </button>
+            </div>
+
+            <div class="flex justify-center sm:justify-end mt-6">
+                <button mat-button color="primary" type="button" class="mr-2" (click)="warnClose()">
+                    Cancel
+                </button>
+                <button mat-raised-button color="primary" type="button" (click)="save()">
+                    Save
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

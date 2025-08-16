@@ -1,0 +1,38 @@
+<!-- Title -->
+<div matDialogTitle class="flex flex-row justify-between items-center">
+    <h1>{{ data.prefix }} Partner</h1>
+    <button type="button" mat-icon-button (click)="handleClose()">
+        <mat-icon class="text-primary">close</mat-icon>
+    </button>
+</div>
+
+<!-- Body -->
+<form [formGroup]="partnerForm" matDialogContent class="flex flex-col gap-2" (ngSubmit)="onSubmit()">
+    <mat-form-field class="w-full">
+        <mat-label>Partner Name</mat-label>
+        <input matInput formControlName="name" placeholder="Partner Name" />
+        <mat-error>Partner name is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="w-full">
+        <mat-label>Partner Description</mat-label>
+        <textarea matInput formControlName="description" placeholder="Partner Description" [rows]="3"></textarea>
+    </mat-form-field>
+
+    <div class="w-full">
+        <label for="fileInput" class="block text-md font-medium mb-1">Upload Image/Logo</label>
+        <input id="fileInput" type="file" accept="image/*" (change)="onFileSelected($event)"
+            class="block w-full border p-2 rounded" />
+    </div>
+
+    <div *ngIf="imagePreviewUrl" class="mt-2">
+        <label class="block text-sm font-medium mb-1">Preview</label>
+        <img [src]="imagePreviewUrl" alt="Image preview" class="w-32 h-32 object-cover border rounded" />
+    </div>
+
+    <!-- Actions -->
+    <mat-dialog-actions class="col-span-full justify-end mb-1">
+        <button type="button" mat-button color="primary" (click)="handleClose()">Cancel</button>
+        <button type="submit" mat-raised-button color="primary">Save</button>
+    </mat-dialog-actions>
+</form>

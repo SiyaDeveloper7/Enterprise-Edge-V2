@@ -1,0 +1,22 @@
+<div class="flex flex-col">
+    <div class="flex justify-end">
+        <button mat-icon-button>
+            <mat-icon [mat-dialog-close]="true">close</mat-icon>
+        </button>
+    </div>
+</div>
+
+<div mat-dialog-content class="mt-2" *ngIf="fileType == 'pdf'">
+    <pdf-viewer
+        [src]="documentUrl"
+        [render-text]="true"
+        [original-size]="false"
+        style="width: 80vw; height: 80vw"
+    >
+    </pdf-viewer>
+</div>
+
+<div mat-dialog-content class="mt-2" *ngIf="['png', 'jpeg'].includes(fileType)">
+    <img [src]="documentUrl" alt="Supporting Document" />
+</div>
+

@@ -1,0 +1,117 @@
+<div class="flex-auto -mt-0 p-6 sm:p-10 bg-card">
+    <form [formGroup]="demographicForm">
+        <div class="text-md font-bold uppercase py-3 bg-gray-100 px-2 rounded-md mb-3">
+            Personal Information
+        </div>
+        <div class="flex">
+            <div class="w-1/2 mr-2">
+                <mat-form-field class="flex-auto w-full">
+                    <mat-label>First Name</mat-label>
+                    <input matInput formControlName="firstName" />
+                </mat-form-field>
+            </div>
+
+            <div class="w-1/2">
+                <mat-form-field class="flex-auto w-full">
+                    <mat-label>Last Name</mat-label>
+                    <input matInput formControlName="lastName" />
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="flex">
+            <div class="w-1/2 mr-2">
+                <mat-form-field class="flex-auto w-full">
+                    <mat-label>Contact Number</mat-label>
+                    <input matInput formControlName="contactNumber" />
+                </mat-form-field>
+            </div>
+
+            <div class="w-1/2">
+                <mat-form-field class="flex-auto w-full">
+                    <mat-label> Id Number</mat-label>
+                    <input matInput formControlName="idNumber" />
+                </mat-form-field>
+            </div>
+        </div>
+
+        <div class="flex">
+            <div class="w-full mr-2">
+                <mat-form-field class="flex-auto w-full">
+                    <mat-label>Marital Status</mat-label>
+                    <input matInput formControlName="maritalStatus" />
+                </mat-form-field>
+            </div>
+        </div>
+        <div *ngIf="indigent?.maritalStatus != 'Single'">
+            <div class="text-md font-bold uppercase py-3 bg-gray-100 px-2 rounded-md mb-3">
+                Spouse Information
+            </div>
+
+            <div class="flex">
+                <div class="w-1/2 mr-2">
+                    <mat-form-field class="flex-auto w-full">
+                        <mat-label>Spouse FirstName</mat-label>
+                        <input matInput formControlName="spouseFirstName" />
+                    </mat-form-field>
+                </div>
+
+                <div class="w-1/2">
+                    <mat-form-field class="flex-auto w-full">
+                        <mat-label> Spouse LastName</mat-label>
+                        <input matInput formControlName="spouseLastName" />
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="flex">
+                <div class="w-1/2 mr-2">
+                    <mat-form-field class="flex-auto w-full">
+                        <mat-label>Mariage Type</mat-label>
+                        <input matInput formControlName="MariageType" />
+                    </mat-form-field>
+                </div>
+
+                <div class="w-1/2">
+                    <mat-form-field class="flex-auto w-full">
+                        <mat-label>Spouse Id Number</mat-label>
+                        <input matInput formControlName="spouseIdNumber" />
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-md font-bold uppercase py-3 bg-gray-100 px-2 rounded-md mb-3">
+            House Hold Information
+        </div>
+
+        <div class="flex">
+            <div class="w-1/2 mr-2">
+                <mat-form-field class="flex-auto w-full">
+                    <mat-label>Is Household Head Disabled?</mat-label>
+                    <mat-select formControlName="houseHoldHeadDisabled">
+                        <mat-option value="" selected>Please Select </mat-option>
+                        <mat-option [value]="true"> Yes </mat-option>
+                        <mat-option [value]="false"> No </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+
+            <div class="w-1/2">
+                <mat-form-field class="flex-auto w-full">
+                    <mat-label>Is House Hold Head Pensioner?</mat-label>
+                    <mat-select formControlName="houseHoldHeadPensioner">
+                        <mat-option value="" selected>Please Select </mat-option>
+                        <mat-option [value]="true"> Yes </mat-option>
+                        <mat-option [value]="false"> No </mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="w-full mr-2">
+            <mat-form-field class="flex-auto w-full">
+                <mat-label>Total Household Income</mat-label>
+                <input matInput formControlName="totalHouseHoldIncome" />
+            </mat-form-field>
+        </div>
+    </form>
+</div>

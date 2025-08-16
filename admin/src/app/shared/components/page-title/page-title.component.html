@@ -1,0 +1,31 @@
+<div class="flex justify-between align-center min-w-0 p-6 mt-5">
+    <!-- Title -->
+    <div class="flex">
+        <button *ngIf="displayBackButton" mat-icon-button (click)="onBack()">
+            <mat-icon color="primary">arrow_back_ios</mat-icon>
+        </button>
+        <h2
+            class="text-3xl md:text-4xl font-extrabold tracking-tight leading-7 sm:leading-10 truncate"
+        >
+            {{ title }}
+        </h2>
+    </div>
+
+    <!-- Breadcrumbs -->
+    <div>
+        <div class="hidden sm:flex flex-wrap items-center font-medium">
+            <div *ngFor="let item of breadcrumbItems; let i = index" class="flex align-center">
+                <a
+                    class="whitespace-nowrap"
+                    [ngClass]="{ 'text-secondary': !item.path, 'text-primary-500': item.path }"
+                    >{{ item.name }}</a
+                >
+                <mat-icon
+                    *ngIf="i != breadcrumbItems.length - 1"
+                    class="icon-size-5 text-secondary"
+                    [svgIcon]="'heroicons_solid:chevron-right'"
+                ></mat-icon>
+            </div>
+        </div>
+    </div>
+</div>

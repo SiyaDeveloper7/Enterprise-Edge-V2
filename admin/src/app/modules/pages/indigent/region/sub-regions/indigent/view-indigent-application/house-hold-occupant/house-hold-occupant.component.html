@@ -1,0 +1,42 @@
+<div class="flex-auto -mt-0 p-6 sm:p-10 bg-card">
+    <form [formGroup]="occupantsForm">
+        <div formArrayName="occupantArray">
+            <div *ngFor="let occupant of occupantArray.controls; let i = index" [formGroupName]="i">
+                <div class="text-md font-bold uppercase py-3 bg-gray-100 px-2 rounded-md mb-3">
+                    House Household Occupant {{ i + 1 }}
+                </div>
+                <div class="flex">
+                    <div class="w-1/2 mr-2">
+                        <mat-form-field class="flex-auto w-full">
+                            <mat-label>First Name</mat-label>
+                            <input matInput formControlName="firstName" />
+                        </mat-form-field>
+                    </div>
+
+                    <div class="w-1/2">
+                        <mat-form-field class="flex-auto w-full">
+                            <mat-label>Last Name</mat-label>
+                            <input matInput formControlName="lastName" />
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <div class="flex">
+                    <div class="w-1/2 mr-2">
+                        <mat-form-field class="flex-auto w-full">
+                            <mat-label>Income</mat-label>
+                            <input matInput formControlName="age" />
+                        </mat-form-field>
+                    </div>
+
+                    <div class="w-1/2">
+                        <mat-form-field class="flex-auto w-full">
+                            <mat-label>Income</mat-label>
+                            <input matInput formControlName="income" />
+                        </mat-form-field>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

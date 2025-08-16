@@ -1,0 +1,74 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <app-page-title
+        title="View Incident"
+        [displayBackButton]="true"
+        [breadcrumbItems]="breadCrumbItems"
+    ></app-page-title>
+    <div class="flex-auto relative p-12 sm:p-10 m-6 sm:m-5 bg-card rounded-lg">
+        <div
+            class="absolute top-10 right-10 text-lg px-8 py-2 rounded-full text-white font-semibold shadow-md w-fit"
+            [ngClass]="{
+                'bg-[#FF0000] shadow-[#FF0000]': incident?.status === incidentStatusEnum.New,
+                'bg-[#FFBF00] shadow-[#FFBF00]': incident?.status === incidentStatusEnum.InProgress,
+                'bg-[#008000] shadow-[#008000]': incident?.status === incidentStatusEnum.Closed
+            }"
+        >
+            {{ incident?.status }}
+        </div>
+        <div class="flex justify-between items-center">
+            <h1 class="text-2xl font-semibold">
+                {{ incident?.user?.firstName }} {{ incident?.user?.lastName }}
+            </h1>
+            <button
+                mat-raised-button
+                *ngIf="incident?.status !== incidentStatusEnum.Closed"
+                class="absolute top-26 right-10"
+                [ngClass]="{
+                    'top-10': incident?.status === incidentStatusEnum.Closed
+                }"
+                color="primary"
+                (click)="closeIncident()"
+            >
+                Close Incident
+            </button>
+        </div>
+        <div class="flex flex-col gap-2 mt-5">
+            <h2 class="text-lg font-semibold">Reference: {{ incident?.reference }}</h2>
+            <div class="flex gap-x-1">
+                <mat-icon color="primary" class="text-2xl">event</mat-icon>
+                <p>{{ renderDate(incident?.created_at) }}</p>
+            </div>
+            <div class="flex gap-x-1">
+                <mat-icon color="primary" class="text-2xl">corporate_fare</mat-icon>
+                <p>{{ incident?.subregion?.name }}</p>
+            </div>
+            <div class="flex gap-x-1">
+                <mat-icon color="primary" class="text-2xl">live_help</mat-icon>
+                <p>{{ incident?.status }}</p>
+            </div>
+            <div class="flex gap-x-1">
+                <mat-icon color="primary" class="text-2xl">description</mat-icon>
+                <p>{{ incident?.description }}</p>
+            </div>
+            <!-- <div class="flex gap-x-1">
+                <mat-icon color="primary" class="text-2xl">place</mat-icon>
+                <a href="https://www.google.com/maps/place/{{ incident?.coordinates.latitude }}+{{
+                        incident?.coordinates.longitude
+                    }}" target="_blank" class="flex items-center">
+                    <p class="hover:underline">View on maps</p>
+                    <mat-icon class="text-lg" color="primary">launch</mat-icon>
+                </a>
+            </div> -->
+        </div>
+        <!-- <img src="{{ mapsURL }}" alt="Location Preview" class="max-w-160 my-10" /> -->
+        <!-- <h3 *ngIf="incident?.uploads.length" class="text-xl font-semibold und' my-10">Images</h3> -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <img
+                *ngFor="let image of incident?.uploads"
+                src="{{ image?.url }}"
+                alt="image.jpg"
+                class="rounded-lg bg-card"
+            />
+        </div>
+    </div>
+</div>

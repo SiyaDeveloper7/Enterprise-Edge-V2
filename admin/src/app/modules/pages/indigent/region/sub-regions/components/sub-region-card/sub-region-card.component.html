@@ -1,0 +1,18 @@
+<fuse-card class="flex flex-col items-center max-w-80 w-full p-4 filter-info cursor-pointer">
+    <mat-icon color="primary" class="icon-size-16">vpn_lock</mat-icon>
+    <div class="text-xl font-semibold leading-tight mt-1 text-center my-2">
+        {{ subregion.name }}
+    </div>
+
+    <mat-divider class="my-4 w-full"></mat-divider>
+    <div>
+        <button
+            color="primary"
+            mat-button
+            class="rounded-full"
+            (click)="viewSubregion(subregion.id)"
+        >
+            View
+        </button>
+    </div>
+</fuse-card>

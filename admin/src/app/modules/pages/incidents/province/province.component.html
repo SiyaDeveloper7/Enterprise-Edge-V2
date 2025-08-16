@@ -1,0 +1,16 @@
+<div class="flex flex-col flex-auto min-w-0 px-10">
+    <app-page-title
+        title="Provinces"
+        [displayBackButton]="false"
+        [breadcrumbItems]="breadCrumbItems"
+    ></app-page-title>
+    <div class="mt-4 flex-none">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3">
+            <app-province-card
+                *ngFor="let province of provinces"
+                [province]="province"
+                (emitViewClick)="viewProvince($event)"
+            ></app-province-card>
+        </div>
+    </div>
+</div>

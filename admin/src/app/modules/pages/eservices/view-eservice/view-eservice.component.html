@@ -1,0 +1,27 @@
+<div class="flex flex-col flex-auto min-w-0">
+    <app-page-title [title]="title" [breadcrumbItems]="breadCrumbItems"></app-page-title>
+
+    <div class="flex flex-col w-full p-5">
+        <div class="flex flex-col">
+            <!-- Region Cards -->
+            <div class="mt-4 flex-none">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                    <app-region-card
+                        *ngFor="let region of regions"
+                        [region]="region"
+                        [fromSettings]="false"
+                    ></app-region-card>
+                </div>
+            </div>
+
+            <!-- Paginator -->
+            <div class="mt-4">
+                <app-table-paginator
+                    [total]="totalCount"
+                    [pageSize]="regionsPageSize"
+                    [pageIndex]="pageIndex"
+                ></app-table-paginator>
+            </div>
+        </div>
+    </div>
+</div>

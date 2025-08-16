@@ -1,0 +1,4 @@
+.disable-step-header .mat-step-header {
+    pointer-events: none; /* Disables clicking */
+    cursor: default; /* Prevents hover effect */
+  }

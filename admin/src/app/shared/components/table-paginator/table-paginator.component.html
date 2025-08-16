@@ -1,0 +1,28 @@
+<div class="flex justify-end">
+    <mat-chip-list cdkDropList cdkDropListOrientation="horizontal">
+        <button
+            *ngIf="paginationItems?.length"
+            mat-icon-button
+            (click)="setPageIndex(pageIndex - 1)"
+            [disabled]="pageIndex === 1"
+        >
+            <mat-icon>navigate_before</mat-icon>
+        </button>
+        <mat-chip
+            *ngFor="let page of paginationItems"
+            [selected]="page === pageIndex"
+            (click)="setPageIndex(page)"
+        >
+            <span *ngIf="page !== -1; else more">{{ page }}</span>
+        </mat-chip>
+        <ng-template #more><mat-chip [disabled]="true">...</mat-chip></ng-template>
+        <button
+            *ngIf="paginationItems?.length"
+            mat-icon-button
+            (click)="setPageIndex(pageIndex + 1)"
+            [disabled]="pageIndex === totalPages"
+        >
+            <mat-icon>navigate_next</mat-icon>
+        </button>
+    </mat-chip-list>
+</div>
